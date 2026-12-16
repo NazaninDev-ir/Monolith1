@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rise of Biophilic Design — Monolith Journal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --text-dark: #0a0a0a;
+      --text-gray: #52525b;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif-italic {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+    }
+
+    /* Reading Progress Bar */
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: #0a0a0a;
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* Navbar */
+    .article-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 18px clamp(20px, 5vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    }
+
+    .brand-logo {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0a0a0a;
+      text-decoration: none;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #0a0a0a;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #f4f4f6;
+      transition: background-color 0.25s ease;
+    }
+
+    .back-link:hover { background: #e4e4e7; }
+
+    /* Article Hero */
+    .article-hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(44px, 7vw, 88px) 20px 36px;
+      text-align: center;
+    }
+
+    .meta-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #52525b;
+    }
+
+    .pill {
+      background: #f4f4f5;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .article-title {
+      max-width: 860px;
+      margin: 0 auto 20px;
+      font-size: clamp(2rem, 4.4vw, 3.8rem);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+    }
+
+    .article-lead {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+      line-height: 1.65;
+      color: var(--text-gray);
+    }
+
+    .hero-media {
+      max-width: 1180px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: clamp(280px, 54vh, 580px);
+      object-fit: cover;
+      border-radius: 26px;
+      display: block;
+    }
+
+    /* Article Body */
+    .article-body {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: clamp(44px, 6vw, 72px) 20px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #27272a;
+    }
+
+    .article-body h2 {
+      font-size: clamp(1.45rem, 2.4vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #0a0a0a;
+      margin: 40px 0 14px;
+    }
+
+    .article-body p { margin-bottom: 20px; }
+
+    .article-quote {
+      margin: 36px 0;
+      padding: 28px 30px;
+      background: #f4f4f6;
+      border-radius: 20px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      line-height: 1.4;
+      color: #0a0a0a;
+    }
+
+    .article-highlights {
+      margin: 28px 0;
+      padding: 24px 26px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .highlight-item strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #0a0a0a;
+      margin-bottom: 4px;
+    }
+
+    .highlight-item span {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-gray);
+      display: block;
+    }
+
+    /* Related Articles */
+    .related-section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 20px 88px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .related-heading {
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin-bottom: 28px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .related-card {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .related-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin-bottom: 14px;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .related-card:hover img {
+      transform: scale(1.025);
+    }
+
+    .related-card h3 {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .related-card span {
+      font-size: 12px;
+      color: #71717a;
+    }
+
+    @media (max-width: 720px) {
+      .article-highlights { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="article-header">
+    <a href="index.html" class="brand-logo">Monolith</a>
+    <a href="index.html#blogs" class="back-link">← Back to Journal</a>
+  </header>
+
+  <main>
+    <section class="article-hero">
+      <div class="meta-row">
+        <span class="pill">Biophilic Architecture</span>
+        <span>March 19, 2025</span>
+        <span>·</span>
+        <span>6 min read</span>
+      </div>
+      <h1 class="article-title">
+        The Rise of <span class="serif-italic">Biophilic Design:</span> Merging Nature with Urban Spaces
+      </h1>
+      <p class="article-lead">
+        Why raw travertine, internal courtyards, natural airflow, and circadian daylight are becoming the core structural grammar of modern residences.
+      </p>
+    </section>
+
+    <div class="hero-media">
+      <img
+        src="images/blog-cover-03.webp"
+        alt="The Rise of Biophilic Design"
+        onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85'"
+      />
+    </div>
+
+    <article class="article-body">
+      <p>
+        For decades, urban architecture treated nature as an afterthought—something confined to a perimeter hedge or a potted plant in the lobby. Biophilic design reverses that hierarchy: light, vegetation, water, and tactile stone become load-bearing elements of how a space feels and functions.
+      </p>
+
+      <h2>Designing Around Light, Air, and Water</h2>
+      <p>
+        Rather than sealing interiors behind tinted curtain walls, contemporary residences use deep cantilevered overhangs, acoustic sliding glass, and shaded reflecting pools to draw natural cross-breezes deep into living volumes while filtering harsh afternoon glare.
+      </p>
+
+      <div class="article-highlights">
+        <div class="highlight-item">
+          <strong>38%</strong>
+          <span>Lower peak cooling demand via passive shading &amp; courtyard airflow</span>
+        </div>
+        <div class="highlight-item">
+          <strong>100%</strong>
+          <span>Natural circadian daylighting across primary living spaces</span>
+        </div>
+        <div class="highlight-item">
+          <strong>4 Seasons</strong>
+          <span>Thermal comfort using high-mass stone &amp; triple glazing</span>
+        </div>
+      </div>
+
+      <blockquote class="article-quote">
+        “When concrete, warm timber, and living greenery share the same sightline, a building stops feeling built—and starts feeling inhabited.”
+      </blockquote>
+
+      <h2>Material Honesty in Dense Cities</h2>
+      <p>
+        Even on compact urban plots, pocket atriums and double-height green walls restore spatial calm. Pairing bush-hammered concrete with oiled walnut and native drought-tolerant planting creates an atmosphere that ages gracefully over decades instead of looking dated after five years.
+      </p>
+    </article>
+
+    <section class="related-section">
+      <h2 class="related-heading">Continue <span class="serif-italic">Reading</span></h2>
+      <div class="related-grid">
+        <a href="blog-living-building.html" class="related-card">
+          <img
+            src="images/blog-cover-01.webp"
+            alt="The Green Space Revolution"
+            onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80'"
+          />
+          <h3>The Green Space Revolution: Is the 'Living Building' the Future of Cities?</h3>
+          <span>March 19, 2025</span>
+        </a>
+        <a href="blog-adaptive-reuse.html" class="related-card">
+          <img
+            src="images/blog-cover-02.webp"
+            alt="Adaptive Reuse"
+            onerror="this.src='https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80'"
+          />
+          <h3>Adaptive Reuse: The Future of Sustainable Development</h3>
+          <span>March 19, 2025</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.addEventListener("scroll", () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+      document.getElementById("readingProgress").style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }, { passive: true });
+  </script>
+</body>
+</html>
